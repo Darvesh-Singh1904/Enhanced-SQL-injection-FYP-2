@@ -78,7 +78,8 @@ export default function Reports() {
           <p className="text-sm text-muted-foreground mt-1">Run a detection scan to generate your first report</p>
         </motion.div>
       ) : (
-        <div className="bg-card border border-border rounded-xl overflow-hidden">
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
+          <div className="min-w-[900px]">
           {/* Table Header */}
           <div className="grid grid-cols-12 gap-3 px-5 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
             <div className="col-span-1">ID</div>
@@ -177,6 +178,7 @@ export default function Reports() {
               </AnimatePresence>
             </motion.div>
           ))}
+          </div>
         </div>
       )}
     </div>

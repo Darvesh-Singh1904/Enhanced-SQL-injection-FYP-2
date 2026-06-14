@@ -41,21 +41,23 @@ export default function TargetConfig({ config, setConfig, onStartScan, isRunning
         </div>
         <div className="space-y-3">
           <div>
-            <Label className="text-xs text-muted-foreground mb-1 block">Target URL</Label>
+            <Label htmlFor="target-url" className="text-xs text-muted-foreground mb-1 block">Target URL</Label>
             <Input
+              id="target-url"
               placeholder="https://example.com/page?id=1"
               value={config.targetUrl}
               onChange={(e) => setConfig({ ...config, targetUrl: e.target.value })}
-              className="bg-background border-border text-sm"
+              className="min-h-11 bg-background border-border text-sm"
             />
           </div>
           <div>
-            <Label className="text-xs text-muted-foreground mb-1 block">Parameter Name</Label>
+            <Label htmlFor="parameter-name" className="text-xs text-muted-foreground mb-1 block">Parameter Name</Label>
             <Input
+              id="parameter-name"
               placeholder="id"
               value={config.parameterName}
               onChange={(e) => setConfig({ ...config, parameterName: e.target.value })}
-              className="bg-background border-border text-sm"
+              className="min-h-11 bg-background border-border text-sm"
             />
           </div>
         </div>
@@ -132,7 +134,7 @@ export default function TargetConfig({ config, setConfig, onStartScan, isRunning
       <Button
         onClick={onStartScan}
         disabled={isRunning || !config.targetUrl || !config.parameterName || config.methods.length === 0}
-        className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
+        className="min-h-11 w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
       >
         {isRunning ? (
           <span className="flex items-center gap-2">

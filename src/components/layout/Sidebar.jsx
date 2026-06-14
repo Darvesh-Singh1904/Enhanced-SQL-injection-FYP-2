@@ -27,7 +27,7 @@ const NAV_ITEMS = [
   { label: "About", path: "/about", icon: Info },
 ];
 
-export default function Sidebar({ collapsed, onToggle }) {
+export default function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }) {
   const { pathname } = useLocation();
 
   return (
@@ -35,12 +35,18 @@ export default function Sidebar({ collapsed, onToggle }) {
       initial={false}
       animate={{ width: collapsed ? 72 : 240 }}
       transition={{ duration: 0.2, ease: "easeInOut" }}
-      className="fixed left-0 top-0 bottom-0 z-40 flex flex-col bg-sidebar border-r border-sidebar-border"
+      className={`
+        fixed left-0 top-0 bottom-0 z-40 flex-col bg-sidebar border-r border-sidebar-border
+        transition-transform duration-200 lg:translate-x-0
+        ${mobileOpen ? "flex" : "hidden lg:flex"}
+        ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
+      `}
+      aria-label="Primary navigation"
     >
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 h-16 border-b border-sidebar-border">
         <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center shrink-0">
-          <Shield className="w-4 h-4 text-primary" />
+          <Shield className="w-4 h-4 text-primary" aria-hidden="true" />
         </div>
         {!collapsed && (
           <motion.span
@@ -61,8 +67,10 @@ export default function Sidebar({ collapsed, onToggle }) {
             <Link
               key={path}
               to={path}
+              onClick={onCloseMobile}
+              aria-current={isActive ? "page" : undefined}
               className={`
-                group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+                group relative flex min-h-11 items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
                 transition-colors duration-150
                 ${isActive
                   ? "bg-primary/10 text-primary"
@@ -70,8 +78,8 @@ export default function Sidebar({ collapsed, onToggle }) {
                 }
               `}
             >
-              <Icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? "text-primary" : ""}`} />
-              {!collapsed && <span>{label}</span>}
+              <Icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? "text-primary" : ""}`} aria-hidden="true" />
+              {!collapsed ? <span>{label}</span> : <span className="sr-only">{label}</span>}
               {isActive && (
                 <motion.div
                   layoutId="nav-indicator"
@@ -85,10 +93,12 @@ export default function Sidebar({ collapsed, onToggle }) {
 
       {/* Collapse toggle */}
       <button
+        type="button"
+        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         onClick={onToggle}
-        className="flex items-center justify-center h-12 border-t border-sidebar-border text-sidebar-foreground hover:text-foreground transition-colors"
+        className="hidden min-h-12 items-center justify-center border-t border-sidebar-border text-sidebar-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 lg:flex"
       >
-        {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+        {collapsed ? <ChevronRight className="w-4 h-4" aria-hidden="true" /> : <ChevronLeft className="w-4 h-4" aria-hidden="true" />}
       </button>
     </motion.aside>
   );

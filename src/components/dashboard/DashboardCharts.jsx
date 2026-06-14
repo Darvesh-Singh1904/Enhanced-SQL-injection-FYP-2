@@ -61,6 +61,7 @@ export default function DashboardCharts() {
         className="bg-card border border-border rounded-xl p-5 lg:col-span-2"
       >
         <h3 className="text-sm font-heading font-semibold text-foreground mb-4">Detection Success Trend</h3>
+        <p className="sr-only">Detection trend rises from 12 in January to 48 in June while false positives fall from 5 to 1.</p>
         <ResponsiveContainer width="100%" height={220}>
           <AreaChart data={TREND_DATA}>
             <defs>
@@ -87,6 +88,7 @@ export default function DashboardCharts() {
         className="bg-card border border-border rounded-xl p-5"
       >
         <h3 className="text-sm font-heading font-semibold text-foreground mb-4">Validation Accuracy</h3>
+        <p className="sr-only">Validation accuracy is 87 percent true positive, 8 percent false positive, and 5 percent inconclusive.</p>
         <ResponsiveContainer width="100%" height={220}>
           <PieChart>
             <Pie data={ACCURACY_DATA} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={3} dataKey="value">
@@ -113,6 +115,7 @@ export default function DashboardCharts() {
         className="bg-card border border-border rounded-xl p-5 lg:col-span-3"
       >
         <h3 className="text-sm font-heading font-semibold text-foreground mb-4">Detection Method Usage</h3>
+        <p className="sr-only">Boolean detection is the most used method, followed by error detection, response analysis, and cross validation.</p>
         <ResponsiveContainer width="100%" height={200}>
           <BarChart data={METHOD_DATA} barSize={40}>
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(215, 28%, 18%)" />

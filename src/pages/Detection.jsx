@@ -94,7 +94,7 @@ export default function Detection() {
         } catch (e) {}
 
         toast({
-          title: result.result === "vulnerable" ? "⚠️ Vulnerability Detected" : "✅ Scan Complete",
+          title: result.result === "vulnerable" ? "Vulnerability detected" : "Scan complete",
           description: `Confidence: ${result.confidence_score}% — ${result.result === "vulnerable" ? `Severity: ${result.severity.toUpperCase()}` : "No vulnerability found"}`,
         });
       },
@@ -107,14 +107,14 @@ export default function Detection() {
   return (
     <div className="space-y-4">
       {/* Status Bar */}
-      <div className="flex items-center gap-3 bg-card border border-border rounded-xl px-4 py-2.5">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-2 bg-card border border-border rounded-xl px-4 py-2.5 sm:flex-row sm:items-center sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2">
           <div className={`w-1.5 h-1.5 rounded-full ${isRunning ? "bg-warning animate-pulse" : logs.length > 0 ? "bg-success" : "bg-muted-foreground"}`} />
           <span className="text-xs text-muted-foreground">Scan Status:</span>
           <span className={`text-xs font-semibold font-mono px-2 py-0.5 rounded border ${statusColor}`}>{scanStatus}</span>
         </div>
         {config.targetUrl && (
-          <div className="flex items-center gap-2 ml-4">
+          <div className="flex min-w-0 items-center gap-2 sm:ml-4">
             <span className="text-xs text-muted-foreground">Target:</span>
             <span className="text-xs font-mono text-foreground truncate max-w-xs">{config.targetUrl}</span>
           </div>
@@ -122,7 +122,7 @@ export default function Detection() {
       </div>
 
       {/* KPI Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {KPI_CARDS.map((card, i) => {
           const Icon = card.icon;
           return (
@@ -166,7 +166,7 @@ export default function Detection() {
           </div>
           <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Multi-Phase Validation Advantage</span>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { title: "Reduces False Positives", desc: "Eliminates noise through sequential validation and cross-verification." },
             { title: "Increases Confidence", desc: "Multi-dimensional analysis ensures high-confidence findings." },

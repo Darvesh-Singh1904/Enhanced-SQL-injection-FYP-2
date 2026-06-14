@@ -15,6 +15,12 @@ node_modules
 dist
 dist-ssr
 *.local
+.vite
+node_modules/.vite
+coverage
+playwright-report
+test-results
+.nyc_output
 
 # Editor directories and files
 .vscode/*
@@ -28,4 +34,3 @@ dist-ssr
 *.sw?
 
 .env
-.vite
