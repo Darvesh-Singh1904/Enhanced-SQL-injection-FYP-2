@@ -155,7 +155,6 @@ export default function Reports() {
                           <div className="space-y-1 text-xs">
                             <p className="text-muted-foreground">Boolean variation: <span className="text-foreground font-mono">{scan.evidence.boolean_variation}</span></p>
                             <p className="text-muted-foreground">Error pattern: <span className="text-foreground font-mono">{scan.evidence.error_pattern}</span></p>
-                            <p className="text-muted-foreground">Timing anomaly: <span className="text-foreground font-mono">{scan.evidence.timing_anomaly}</span></p>
                             <p className="text-muted-foreground">Methods confirmed: <span className="text-foreground font-mono">{scan.evidence.methods_confirmed}/{scan.evidence.total_methods}</span></p>
                           </div>
                         )}

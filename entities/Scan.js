@@ -14,7 +14,6 @@ const scans = [
     evidence: {
       boolean_variation: "true",
       error_pattern: "SQL syntax error near 'OR 1=1'",
-      timing_anomaly: "false",
       methods_confirmed: 3,
       total_methods: 3
     },
@@ -32,7 +31,6 @@ const scans = [
     evidence: {
       boolean_variation: "true",
       error_pattern: "none",
-      timing_anomaly: "false",
       methods_confirmed: 2,
       total_methods: 3
     },

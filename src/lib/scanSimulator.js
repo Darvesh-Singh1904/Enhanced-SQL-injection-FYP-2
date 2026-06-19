@@ -14,7 +14,7 @@
  *  3. Error Detection     — Tests error-based payloads
  *  4. Response Analysis   — Compares response patterns
  *  5. Cross Validation    — Correlates all findings
- *  6. Final Verification  — Produces final verdict
+ *  6. Final Validation    — Produces the validated verdict
  */
 
 const PHASE_DEFINITIONS = [
@@ -36,7 +36,7 @@ const PHASE_DEFINITIONS = [
   {
     id: "response",
     name: "Response Analysis",
-    description: "Analyzing response timing, length, and content variations",
+    description: "Analyzing status, length, headers, and content variations",
   },
   {
     id: "validation",
@@ -45,7 +45,7 @@ const PHASE_DEFINITIONS = [
   },
   {
     id: "final",
-    name: "Final Verification",
+    name: "Final Validation",
     description: "Computing confidence score and producing final detection verdict",
   },
 ];
@@ -80,7 +80,7 @@ export async function runScanSimulation({
   await wait(1200);
   addLog("INFO", `Parameter: ${parameterName}`);
   await wait(800);
-  addLog("PASS", "Baseline response captured (200 OK, 3.2KB, 145ms)");
+  addLog("PASS", "Baseline response captured (200 OK, 3.2KB)");
   phases.baseline = { status: "completed", score: 100 };
   onPhaseUpdate?.({ ...phases });
   await wait(500);
@@ -131,9 +131,9 @@ export async function runScanSimulation({
     await wait(1000);
     addLog("PASS", "Response length variation: 18.7% deviation detected");
     await wait(600);
-    addLog("INFO", "Analyzing response timing patterns");
+    addLog("INFO", "Comparing HTTP status, headers, and content structure");
     await wait(800);
-    addLog("PASS", "Timing anomaly: 23ms average delay on injected requests");
+    addLog("PASS", "Injected responses show consistent structural variation from baseline");
     phases.response = { status: "completed", score: 78 };
     onPhaseUpdate?.({ ...phases });
     await wait(500);
@@ -188,7 +188,6 @@ export async function runScanSimulation({
     evidence: {
       boolean_variation: "18.7%",
       error_pattern: "MySQL syntax error",
-      timing_anomaly: "23ms",
       methods_confirmed: passedMethods.length,
       total_methods: methods.length,
     },

@@ -4,11 +4,11 @@ import { Globe, ToggleLeft, AlertTriangle, BarChart3, GitMerge, ShieldCheck, Loa
 
 const PHASE_CONFIG = [
   { id: "baseline", label: "Baseline Request", icon: Globe, desc: "Send original request and capture baseline response for comparison." },
-  { id: "boolean", label: "Boolean Test", icon: ToggleLeft, desc: "Inject boolean conditions to analyze response behavior." },
-  { id: "error", label: "Error Test", icon: AlertTriangle, desc: "Inject syntax error payloads and check for error-based responses." },
+  { id: "boolean", label: "Boolean-Based Detection", icon: ToggleLeft, desc: "Inject boolean conditions to analyze response behavior." },
+  { id: "error", label: "Error-Based Detection", icon: AlertTriangle, desc: "Inject syntax error payloads and check for database error responses." },
   { id: "response", label: "Response Analysis", icon: BarChart3, desc: "Analyze differences in content, length, status code, and error patterns." },
-  { id: "validation", label: "Validation Engine", icon: GitMerge, desc: "Apply scoring model and validation rules to confirm SQLi indicators." },
-  { id: "final", label: "Final Result", icon: ShieldCheck, desc: "Generate final verdict with confidence score and evidence summary." },
+  { id: "validation", label: "Cross Validation", icon: GitMerge, desc: "Correlate independent findings and apply validation rules to confirm SQL injection indicators." },
+  { id: "final", label: "Final Validation", icon: ShieldCheck, desc: "Validate the final verdict using the confidence score and collected evidence." },
 ];
 
 const STATUS_BADGE = {
