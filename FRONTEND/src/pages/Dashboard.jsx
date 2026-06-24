@@ -23,10 +23,11 @@ export default function Dashboard() {
       .finally(() => setLoading(false));
   }, []);
 
-  const totalScans = scans.length || 24;
-  const vulnFound = scans.filter(s => s.result === "vulnerable").length || 18;
-  const highConf = scans.filter(s => s.confidence_score >= 85).length || 14;
-  const fpRate = totalScans > 0 ? "87.3%" : "87.3%";
+  const totalScans = scans.length;
+  const vulnFound = scans.filter(s => s.result === "vulnerable").length;
+  const highConf = scans.filter(s => s.confidence_score >= 85).length;
+  const conclusive = scans.filter(s => ["vulnerable", "not_vulnerable"].includes(s.result)).length;
+  const conclusiveRate = totalScans ? `${Math.round((conclusive / totalScans) * 100)}%` : "0%";
 
   if (loading) {
     return (
@@ -49,14 +50,14 @@ export default function Dashboard() {
         <KpiCard icon={ScanSearch} label="Total Scans" value={totalScans} trend="up" trendLabel="+12%" delay={0} />
         <KpiCard icon={Bug} label="Vulnerabilities Found" value={vulnFound} trend="up" trendLabel="+8%" delay={0.1} />
         <KpiCard icon={ShieldCheck} label="High Confidence Findings" value={highConf} trend="up" trendLabel="+15%" delay={0.2} />
-        <KpiCard icon={TrendingDown} label="False Positive Reduction" value={fpRate} trend="up" trendLabel="↓ FP" delay={0.3} />
+        <KpiCard icon={TrendingDown} label="Conclusive Verdicts" value={conclusiveRate} trend="up" trendLabel="validated" delay={0.3} />
       </div>
 
       {/* Charts */}
-      <DashboardCharts />
+      <DashboardCharts scans={scans} />
 
       {/* Activity Feed */}
-      <ActivityFeed />
+      <ActivityFeed scans={scans} />
     </div>
   );
 }

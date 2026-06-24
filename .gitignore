@@ -1,36 +1,60 @@
-#env
+# Environment files
 .env
 .env.*
+!.env.example
 
-# Logs
-/logs
+# Python
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+*.py[cod]
+
+# Python virtual environments
+.venv/
+venv/
+BACKEND/.venv/
+BACKEND/venv/
+
+# Flask / SQLite runtime data
+instance/
+BACKEND/instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Vite
+node_modules/
+FRONTEND/node_modules/
+dist/
+FRONTEND/dist/
+dist-ssr/
+.vite/
+FRONTEND/.vite/
+*.tsbuildinfo
+
+# Logs and reports
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
+coverage/
+playwright-report/
+test-results/
+.nyc_output/
 
-node_modules
-dist
-dist-ssr
-*.local
-.vite
-node_modules/.vite
-coverage
-playwright-report
-test-results
-.nyc_output
-
-# Editor directories and files
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-
-.env

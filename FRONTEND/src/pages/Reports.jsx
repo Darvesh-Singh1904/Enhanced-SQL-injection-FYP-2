@@ -153,9 +153,10 @@ export default function Reports() {
                         <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Evidence Collected</h4>
                         {scan.evidence && (
                           <div className="space-y-1 text-xs">
-                            <p className="text-muted-foreground">Boolean variation: <span className="text-foreground font-mono">{scan.evidence.boolean_variation}</span></p>
-                            <p className="text-muted-foreground">Error pattern: <span className="text-foreground font-mono">{scan.evidence.error_pattern}</span></p>
+                            <p className="text-muted-foreground">Boolean pairs confirmed: <span className="text-foreground font-mono">{(scan.evidence.boolean || []).filter((pair) => pair.positive).length}/{(scan.evidence.boolean || []).length}</span></p>
+                            <p className="text-muted-foreground">SQL error families: <span className="text-foreground font-mono">{[...new Set((scan.evidence.error || []).flatMap((probe) => (probe.matches || []).map((match) => match.database)))].join(", ") || "none"}</span></p>
                             <p className="text-muted-foreground">Methods confirmed: <span className="text-foreground font-mono">{scan.evidence.methods_confirmed}/{scan.evidence.total_methods}</span></p>
+                            <p className="text-muted-foreground">Responses compared: <span className="text-foreground font-mono">{scan.evidence.response_analysis?.responses_compared || 0}</span></p>
                           </div>
                         )}
                       </div>

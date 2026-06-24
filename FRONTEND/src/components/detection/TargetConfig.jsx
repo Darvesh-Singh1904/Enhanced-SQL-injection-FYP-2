@@ -5,7 +5,7 @@
  * Contains:
  *  - Target URL input
  *  - Parameter Name input
- *  - Detection method checkboxes (Boolean, Error, Response)
+ *  - Detection method checkboxes (Boolean, Error, mandatory Response)
  *  - Advanced settings (timeout, retries, threshold)
  *  - Start Scan button
  */
@@ -21,6 +21,7 @@ import { Slider } from "@/components/ui/slider";
 
 export default function TargetConfig({ config, setConfig, onStartScan, isRunning }) {
   const toggleMethod = (method) => {
+    if (method === "response") return;
     const methods = config.methods.includes(method)
       ? config.methods.filter(m => m !== method)
       : [...config.methods, method];
@@ -51,6 +52,19 @@ export default function TargetConfig({ config, setConfig, onStartScan, isRunning
             />
           </div>
           <div>
+            <Label htmlFor="cookies" className="text-xs text-muted-foreground mb-1 block">DVWA Cookies (Optional)</Label>
+            <Input
+              id="cookies"
+              type="password"
+              autoComplete="off"
+              placeholder="security=low; PHPSESSID=..."
+              value={config.cookies}
+              onChange={(e) => setConfig({ ...config, cookies: e.target.value })}
+              className="min-h-11 bg-background border-border text-sm font-mono"
+            />
+            <p className="text-[10px] text-muted-foreground mt-1">Used for this scan only. Never stored.</p>
+          </div>
+          <div>
             <Label htmlFor="parameter-name" className="text-xs text-muted-foreground mb-1 block">Parameter Name</Label>
             <Input
               id="parameter-name"
@@ -79,9 +93,10 @@ export default function TargetConfig({ config, setConfig, onStartScan, isRunning
               <Checkbox
                 id={id}
                 checked={config.methods.includes(id)}
+                disabled={id === "response"}
                 onCheckedChange={() => toggleMethod(id)}
               />
-              <Label htmlFor={id} className="text-sm text-foreground cursor-pointer">{label}</Label>
+              <Label htmlFor={id} className={`text-sm text-foreground ${id === "response" ? "cursor-default" : "cursor-pointer"}`}>{label}{id === "response" ? " (Required)" : ""}</Label>
             </div>
           ))}
         </div>
@@ -133,7 +148,7 @@ export default function TargetConfig({ config, setConfig, onStartScan, isRunning
       {/* Start Button */}
       <Button
         onClick={onStartScan}
-        disabled={isRunning || !config.targetUrl || !config.parameterName || config.methods.length === 0}
+        disabled={isRunning || !config.targetUrl || !config.parameterName || !config.methods.some((method) => method === "boolean" || method === "error")}
         className="min-h-11 w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
       >
         {isRunning ? (
