@@ -128,7 +128,7 @@ export default function TargetConfig({ config, setConfig, onStartScan, isRunning
             <Slider
               value={[config.retryCount]}
               onValueChange={([v]) => setConfig({ ...config, retryCount: v })}
-              min={1} max={5} step={1}
+              min={0} max={3} step={1}
             />
           </div>
           <div>

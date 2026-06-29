@@ -18,8 +18,8 @@ import {
 
 const FEATURES = [
   { icon: Target, title: "Multi-Phase Detection", desc: "Sequential detection pipeline with 6 validation phases for comprehensive testing." },
-  { icon: CheckCircle, title: "False Positive Reduction", desc: "Cross-method validation dramatically reduces false positive rates compared to single-pass scanners." },
-  { icon: Layers, title: "Multiple Detection Methods", desc: "Boolean-based, error-based, and response analysis techniques working in concert." },
+  { icon: CheckCircle, title: "Cross-Validated Verdicts", desc: "Independent Boolean and error findings must agree before a vulnerable verdict is reported." },
+  { icon: Layers, title: "Multiple Detection Phases", desc: "Boolean-based and error-based checks are supported by response analysis and final validation." },
   { icon: BarChart3, title: "Confidence Scoring", desc: "Weighted confidence aggregation provides quantified trust in detection results." },
   { icon: Lock, title: "Evidence Collection", desc: "Comprehensive evidence gathering for each detection phase to support findings." },
   { icon: GitBranch, title: "Cross Validation", desc: "Innovative cross-method correlation ensures only verified vulnerabilities are reported." },
@@ -27,7 +27,7 @@ const FEATURES = [
 
 const TECH_STACK = [
   { label: "Frontend", items: ["React", "TailwindCSS", "shadcn/ui", "Framer Motion"] },
-  { label: "Data", items: ["React Query", "Local Scan Store", "JSON Export"] },
+  { label: "Data", items: ["Flask API", "SQLite History", "JSON Export"] },
   { label: "Charts", items: ["Recharts", "Custom Visualizations"] },
   { label: "Detection", items: ["Multi-Phase Pipeline", "Pattern Matching", "Statistical Analysis"] },
 ];
@@ -53,8 +53,8 @@ export default function About() {
             <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
               This project presents an enhanced approach to SQL Injection detection that improves upon
               traditional scanning techniques by implementing a structured multi-phase validation pipeline.
-              The system reduces false positive rates while maintaining high detection accuracy through
-              cross-method correlation and confidence-based decision making.
+              The system improves detection reliability through cross-method correlation, confidence
+              scoring, and evidence-based decision making.
             </p>
           </div>
         </div>
@@ -72,13 +72,12 @@ export default function About() {
           <h3 className="text-sm font-heading font-semibold text-foreground">Core Enhancement</h3>
         </div>
         <p className="text-lg font-heading font-semibold text-foreground">
-          "Structured multi-phase validation to reduce false positives and improve detection reliability."
+          "Structured multi-phase validation to improve detection reliability and evidence quality."
         </p>
         <p className="text-sm text-muted-foreground mt-2">
-          Unlike conventional single-pass SQL injection scanners that produce high false positive rates,
-          this system employs a six-phase detection pipeline where each phase builds upon the previous
-          findings. The cross-validation step ensures that only vulnerabilities confirmed by multiple
-          independent detection methods are reported, significantly improving reliability.
+          Unlike single-indicator SQL injection checks, this system employs a six-phase detection
+          pipeline where each phase builds upon the previous findings. The cross-validation step requires
+          independent indicators before reporting a high-confidence vulnerable result.
         </p>
       </motion.div>
 

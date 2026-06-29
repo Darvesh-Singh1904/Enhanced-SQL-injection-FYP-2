@@ -47,9 +47,9 @@ export default function Dashboard() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard icon={ScanSearch} label="Total Scans" value={totalScans} trend="up" trendLabel="+12%" delay={0} />
-        <KpiCard icon={Bug} label="Vulnerabilities Found" value={vulnFound} trend="up" trendLabel="+8%" delay={0.1} />
-        <KpiCard icon={ShieldCheck} label="High Confidence Findings" value={highConf} trend="up" trendLabel="+15%" delay={0.2} />
+        <KpiCard icon={ScanSearch} label="Total Scans" value={totalScans} trend="up" trendLabel="persisted" delay={0} />
+        <KpiCard icon={Bug} label="Vulnerabilities Found" value={vulnFound} trend="up" trendLabel="confirmed" delay={0.1} />
+        <KpiCard icon={ShieldCheck} label="High Confidence Findings" value={highConf} trend="up" trendLabel=">= 85%" delay={0.2} />
         <KpiCard icon={TrendingDown} label="Conclusive Verdicts" value={conclusiveRate} trend="up" trendLabel="validated" delay={0.3} />
       </div>
 
